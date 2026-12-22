@@ -33,12 +33,12 @@ header nav{display:flex;gap:22px;font-weight:600;margin-right:8px}header nav a{t
 header .btn{min-height:42px;padding:0 18px}
 .fete{background:var(--bleu);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
 .fete button{text-decoration:underline;font-weight:700}
-.hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3a2414}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,2,.08) 25%,rgba(15,8,2,.86))}
-.hero .w{position:relative;z-index:1;width:100%;padding-top:80px;padding-bottom:34px}
-.hero h1{font-size:clamp(40px,8vw,84px);font-weight:900;max-width:12ch;margin:14px 0 10px}
-.hero p{max-width:46ch;font-size:18px;opacity:.94}
+.hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:center;color:#fff;overflow:hidden;background:#0b0807}
+.hero>img{position:absolute;top:0;right:0;width:66%;height:100%;object-fit:cover;object-position:56% 50%}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0807 34%,rgba(11,8,7,.55) 46%,rgba(11,8,7,0) 60%)}
+.hero .w{position:relative;z-index:1;width:100%;padding-top:40px;padding-bottom:40px}
+.hero h1{font-size:clamp(42px,5.6vw,76px);font-weight:400;max-width:11ch;text-wrap:balance;margin:16px 0 12px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.hero p{max-width:34ch;font-size:18px;opacity:.94}
 .pastille{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--encre);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
 .pastille i{width:10px;height:10px;border-radius:50%;background:var(--vert)}.pastille.ferme i{background:var(--rouge)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
@@ -94,7 +94,10 @@ pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace;background:v
 .zoom.on{display:grid}.zoom img{max-height:90vh;border-radius:14px}
 .toast{position:fixed;left:50%;top:80px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--vert);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:.3s;white-space:nowrap}
 .toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:760px){header nav{display:none}header .btn{display:none}.infos{grid-template-columns:1fr}.liste{grid-template-columns:1fr}.hero{min-height:74vh}.atouts{gap:8px}.atout{padding:12px 6px}.atout b{font-size:18px}.actions .btn{flex:1 1 100%;white-space:nowrap}}
+@media(max-width:860px){.hero{display:block;min-height:0}.hero>img{position:static;display:block;width:100%;height:44vh;min-height:260px;max-height:460px}
+.hero:after{display:none}.hero .w{padding-top:0;margin-top:-28px;padding-bottom:28px}
+.hero:before{content:"";position:absolute;left:0;right:0;top:calc(clamp(260px,44vh,460px) - 90px);height:92px;background:linear-gradient(rgba(11,8,7,0),#0b0807);z-index:1}}
+@media(max-width:760px){header nav{display:none}header .btn{display:none}.infos{grid-template-columns:1fr}.liste{grid-template-columns:1fr}.atouts{gap:8px}.atout{padding:12px 6px}.atout b{font-size:18px}.actions .btn{flex:1 1 100%;white-space:nowrap}}
 header:after{content:"";display:block;height:7px;box-shadow:0 0 0 1px rgba(20,26,46,.22);background:linear-gradient(90deg,#1b3a8c 33.3%,#fff 0 66.6%,#d5283b 0)}
 .plat,.ligne,.atout,.bloc,.chip,.galerie img{transition:transform .4s var(--ressort),box-shadow .3s,background .2s,color .2s}
 .plat,.atout,.bloc{position:relative;overflow:hidden}
@@ -125,7 +128,7 @@ header nav a{display:inline-block;transition:transform .35s var(--ressort),color
 </div></header>
 
 <div class="hero">
-  <img data-p="0" data-s="1600" alt="Poulets rôtis dorés">
+  <img src="https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?auto=format&q=82&w=2000" srcset="https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?auto=format&q=82&w=900 900w, https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?auto=format&q=82&w=1500 1500w, https://images.unsplash.com/photo-1712579733874-c3a79f0f9d12?auto=format&q=82&w=2400 2400w" sizes="(max-width:860px) 100vw, 66vw" alt="Poulet doré qui tourne à la broche au-dessus du gril" fetchpriority="high">
   <div class="w">
     <span class="pastille" id="etat"><i></i><span></span></span>
     <h1>Le poulet rôti comme on l'aime</h1>
