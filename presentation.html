@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Henry Poulet Club · préparé par L'Atelier Mendes</title>
+<meta property="og:title" content="Henry Poulet Club, votre site est prêt à essayer">
+<meta property="og:description" content="Préparé pour vous par L'Atelier Mendes.">
+<meta property="og:image" content="https://mendesmarvin2-jpg.github.io/henry-poulet-demo/img/apercu-telephone.jpg">
+<style>
+:root{--rouge:#d5453a;--creme:#f8f4ec;--noir:#110d0b;--doux:#726860}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:18px/1.6 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;background:var(--creme);color:var(--noir);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.w{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+h1{font-size:clamp(40px,7.5vw,78px)}h2{font-size:clamp(31px,5vw,52px);margin-bottom:16px}
+.sur{font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--rouge);margin-bottom:14px}
+.sombre{background:radial-gradient(900px 600px at 50% 0,#3a2016,var(--noir) 70%);color:#fff}
+.entete{text-align:center;padding:44px 0 84px}
+.signature{display:inline-flex;align-items:center;gap:12px;font-size:14px;font-weight:600;letter-spacing:.04em;opacity:.9;margin-bottom:52px}
+.signature img{width:64px;border-radius:5px;box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.logo{display:block;width:150px;height:150px;border-radius:50%;margin:0 auto 30px;box-shadow:0 0 0 6px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.6)}
+.entete p.intro{max-width:40ch;margin:22px auto 0;font-size:21px;opacity:.82}
+section{padding:96px 0}
+.blanc{background:#fff}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.duo p.txt{color:var(--doux);max-width:40ch}
+ul{list-style:none;margin-top:26px}
+li{display:flex;gap:14px;padding:14px 0;border-top:1px solid rgba(0,0,0,.09)}
+li:before{content:"";flex:none;width:9px;height:9px;margin-top:11px;border-radius:50%;background:var(--rouge)}
+.tel{width:min(320px,80vw);margin:0 auto;background:#0b0b0d;border-radius:52px;padding:12px;box-shadow:0 40px 80px rgba(40,16,6,.28),inset 0 0 0 2px #3a3a3e}
+.tel img{display:block;width:100%;border-radius:42px}
+.centre{text-align:center}.centre p.txt{color:var(--doux);max-width:46ch;margin:0 auto}
+.ecran{margin:48px auto 0;background:#1b1b1e;padding:12px 12px 14px;border-radius:24px;box-shadow:0 40px 90px rgba(40,16,6,.22)}
+.ecran img{display:block;width:100%;border-radius:12px}
+.trois{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px;text-align:left}
+.trois div{background:#fff;border-radius:24px;padding:28px;box-shadow:0 10px 30px rgba(40,16,6,.06)}
+.trois b{display:block;font-size:20px;line-height:1.3;margin-bottom:8px;letter-spacing:-.02em}.trois span{display:block;color:var(--doux);font-size:16px}
+.trois span.num{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rouge);color:#fff;font-weight:700;margin-bottom:18px}
+.histoire img{display:block;width:100%;border-radius:14px;transform:rotate(-1.5deg);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.sombre .duo p.txt{color:rgba(255,255,255,.78)}
+.fin{text-align:center;padding:110px 0 80px}
+.fin p.txt{color:var(--doux);max-width:42ch;margin:0 auto 36px}
+.boutons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{display:flex;align-items:center;justify-content:center;min-width:290px;min-height:66px;border-radius:99px;font-weight:700;font-size:19px;text-decoration:none;color:#fff;background:var(--noir);transition:transform .35s cubic-bezier(.3,1.9,.45,1),box-shadow .3s}
+.btn.rouge{background:var(--rouge)}
+.btn:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(40,16,6,.22)}.btn:active{transform:scale(.97)}
+.petit{font-size:14px;color:var(--doux);margin-top:20px}
+footer{padding:56px 24px 64px;text-align:center}
+footer p{opacity:.75}footer a{display:inline-block;margin:20px 0 0;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:14px 26px;text-decoration:none;font-weight:600}
+@supports (animation-timeline:view()){
+ @media (prefers-reduced-motion:no-preference){.monte{animation:monte linear both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes monte{from{opacity:0;transform:translateY(44px)}}
+@media(max-width:760px){section{padding:68px 0}.duo,.trois{grid-template-columns:1fr;gap:40px}.trois{gap:14px}.btn{width:100%;min-width:0}.fin{padding:76px 0 60px}}
+</style></head><body>
+
+<header class="sombre entete"><div class="w">
+ <div class="signature"><img src="img/plaque.jpg" alt="">L'ATELIER MENDES</div>
+ <img class="logo" src="img/logo.jpg" alt="Logo Henry Rôtisserie française">
+ <h1>Henry Poulet Club,<br>votre site est prêt.</h1>
+ <p class="intro">Je vous ai préparé un site de commande à votre nom, et un écran très simple pour tout suivre. Voici ce qu'il change pour vous.</p>
+</div></header>
+
+<section class="blanc"><div class="w duo">
+ <div class="monte">
+  <p class="sur">Pour vos clients</p>
+  <h2>Ils commandent, vous préparez.</h2>
+  <p class="txt">Votre carte dans leur poche, avec vos photos. Ils choisissent, ils disent à quelle heure ils passent.</p>
+  <ul><li>Ils réservent à toute heure, sans vous appeler en plein service</li><li>Vos horaires et vos jours de fermeture sont annoncés clairement</li><li>Un site à votre nom, à relier à votre fiche Google</li></ul>
+ </div>
+ <div class="tel monte"><img src="img/apercu-telephone.jpg" alt="Votre site sur un téléphone"></div>
+</div></section>
+
+<section><div class="w centre">
+ <div class="monte">
+  <p class="sur">Pour vous</p>
+  <h2>La commande sonne. Un bouton, et c'est parti.</h2>
+  <p class="txt">Votre « Mon QG » : pas besoin d'être à l'aise avec un ordinateur.</p>
+ </div>
+ <div class="ecran monte"><img src="img/apercu-qg.jpg" alt="Votre écran de suivi des commandes"></div>
+ <div class="trois">
+  <div class="monte"><b>Vos commandes</b><span>Nouvelles, en préparation, prêtes : vous voyez tout d'un coup d'œil.</span></div>
+  <div class="monte"><b>Vos chiffres et votre stock</b><span>Ce qui part le mieux, et ce qu'il reste. « Épuisé » s'affiche sur le site.</span></div>
+  <div class="monte"><b>Vos publications</b><span>Le message du jour sur votre site, et vos annonces pour les réseaux.</span></div>
+ </div>
+</div></section>
+
+<section class="sombre histoire"><div class="w duo">
+ <div class="monte"><img src="img/plaque.jpg" alt="La plaque émaillée de L'Atelier Mendes"></div>
+ <div class="monte">
+  <p class="sur">Qui je suis</p>
+  <h2>Un artisan, pas une plateforme.</h2>
+  <p class="txt">Cette plaque vient de l'entreprise de bâtiment de mon grand-père, à Villeneuve-sur-Lot. Moi, je construis des sites, avec la même idée : du solide, fait pour vous, et quelqu'un au bout du fil.</p>
+ </div>
+</div></section>
+
+<section><div class="w centre">
+ <div class="monte"><p class="sur">Et après ?</p><h2>Un vocal, et je m'en occupe.</h2></div>
+ <div class="trois">
+  <div class="monte"><span class="num">1</span><b>Vous m'envoyez un vocal</b><span>Sur WhatsApp, à toute heure : « change ce prix », « ajoute ce plat ».</span></div>
+  <div class="monte"><span class="num">2</span><b>Je fais le changement</b><span>Si un point n'est pas clair, je reviens vers vous pour le régler ensemble.</span></div>
+  <div class="monte"><span class="num">3</span><b>Votre site évolue</b><span>Vos idées et mes conseils, au fil du temps. Il ne reste jamais figé.</span></div>
+ </div>
+</div></section>
+
+<section class="blanc fin"><div class="w">
+ <p class="sur">À vous</p>
+ <h2>Essayez-le maintenant.</h2>
+ <p class="txt">Passez une fausse commande sur le site, puis retrouvez-la dans votre Mon QG, sur le même appareil.</p>
+ <div class="boutons"><a class="btn rouge" href="site.html">Essayer le site</a><a class="btn" href="index.html">Essayer mon QG</a></div>
+ <p class="petit">C'est une démonstration : rien n'est payé, et les noms et les chiffres affichés sont inventés.</p>
+</div></section>
+
+<footer class="sombre">
+ <h2>On en parle ?</h2>
+ <p>Essayez tranquillement, puis rappelez-moi.<br><b>Marvin Mendes · L'Atelier Mendes</b></p>
+ <a href="https://wa.me/33767999247">M'écrire sur WhatsApp · 07 67 99 92 47</a>
+</footer>
+</body></html>
