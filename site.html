@@ -309,7 +309,9 @@ document.addEventListener('input',e=>{if(e.target.id in fiche){fiche[e.target.id
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){ouvrir(false);$('#zoom').classList.remove('on')}});
 
 document.querySelectorAll('img[data-p]').forEach(i=>{i.referrerPolicy='no-referrer';i.src=url(+i.dataset.p,+i.dataset.s)});
-addEventListener('storage',()=>maj());
+const FETE=$('.fete').innerHTML;
+function annonce(){const a=hpcLire('hpc.annonce','');a?$('.fete').textContent='📣 '+a:$('.fete').innerHTML=FETE}
+addEventListener('storage',()=>{maj();annonce()});addEventListener('pageshow',annonce);
 carte();maj();etat();setInterval(etat,60000);
 const obs=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;document.querySelectorAll('#chips .chip').forEach(c=>{const on=c.hash==='#'+x.target.id;c.classList.toggle('on',on);if(on)c.parentNode.scrollTo({left:c.offsetLeft-40,behavior:'smooth'})})}),{rootMargin:'-30% 0px -65% 0px'});
 document.querySelectorAll('#carte section').forEach(s=>obs.observe(s));

@@ -73,6 +73,31 @@ form button{background:var(--bleu);color:#fff;border-radius:12px;padding:0 18px;
 .debut h1{font-size:54px;margin:0}.debut p{opacity:.75;margin:10px auto 26px;max-width:36ch}
 .debut button,.debut a{display:flex;align-items:center;justify-content:center;width:290px;margin:10px auto;min-height:60px;border-radius:99px;font-weight:800;font-size:19px;text-decoration:none;transition:transform .3s var(--ressort)}
 .debut button{background:var(--rouge);color:#fff}.debut a{background:#fff;color:var(--nuit)}
+a.mini{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:inherit}
+.astuce{margin-bottom:14px;background:#fff8e6;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.idees,.envoi,.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.idees .mini,.actions .mini,.astuce .mini{width:auto}
+.edit{display:grid;grid-template-columns:1fr 250px;gap:16px;margin:12px 0}
+textarea{width:100%;font:inherit;padding:14px;border-radius:14px;border:1px solid var(--trait);resize:vertical}
+.vignettes{display:flex;gap:8px;overflow-x:auto;padding:8px 2px}
+.vignettes button,.ajout{flex:none;width:66px;height:66px;border-radius:14px;overflow:hidden;border:3px solid transparent;transition:transform .3s var(--ressort)}
+.vignettes img{width:100%;height:100%;object-fit:cover}.vignettes .on{border-color:var(--rouge)}
+.ajout{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--fond);cursor:pointer;font-size:22px;line-height:1}.ajout small{font-size:10px}
+.apercu{border:1px solid var(--trait);border-radius:18px;overflow:hidden;font-size:13px;align-self:start}.apercu img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.apercu p{padding:10px;overflow-wrap:anywhere}
+.res{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--trait);font-weight:800}.res.on{border-color:var(--bleu);background:var(--bleu);color:#fff}
+.quandl{font-size:14px;font-weight:700}.quandl input{font:inherit;padding:8px;border-radius:10px;border:1px solid var(--trait)}
+.publier{margin-left:auto;min-height:52px;padding:0 28px;border-radius:14px;background:var(--rouge);color:#fff;font-weight:800;font-size:17px;transition:transform .3s var(--ressort)}
+h3.titre{margin:22px 0 12px;font-size:21px}
+.posts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;align-items:start}
+.post{padding:12px;transition:transform .35s var(--ressort),box-shadow .3s}.post small{color:var(--gris);font-weight:700}.post p{margin:6px 0 10px}
+.vis{position:relative;margin-bottom:8px}.vis img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;display:block}
+.vis i{position:absolute;inset:0;margin:auto;width:52px;height:52px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;font-style:normal}
+.stats{display:flex;gap:14px;font-weight:800;margin-bottom:10px}
+.coms div{border-top:1px solid var(--trait);padding:8px 0;margin-top:8px;font-size:14px}.coms em{display:block;color:var(--bleu)}.coms button{display:block;color:var(--bleu);font-weight:700;font-size:13px}
+.aide{color:var(--gris);font-size:14px;margin-top:8px}
+#dit{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--nuit);color:#fff;padding:13px 22px;border-radius:99px;font-weight:700;z-index:20;transition:.35s var(--ressort);max-width:92%;text-align:center}
+#dit.on{transform:translate(-50%,0);visibility:visible}
+@media(max-width:700px){.edit{grid-template-columns:1fr}.publier{margin-left:0;width:100%}}
+@media(hover:hover){.post:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,26,56,.13)}.res:hover,.publier:hover,.vignettes button:hover{transform:translateY(-3px)}}
 @media(hover:hover){.cmd:hover,.tuile:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,26,56,.13)}
  .pil:hover,nav button:hover,.mini:hover,.debut button:hover,.debut a:hover{transform:translateY(-3px)}.go:hover{transform:translateY(-2px);filter:brightness(1.08)}.qte button:hover{transform:scale(1.12)}}
 button:active{transform:scale(.95)}
@@ -100,6 +125,7 @@ button:active{transform:scale(.95)}
 <p class="demo w">Démonstration : noms, numéros et chiffres inventés. Les commandes passées sur le site arrivent ici, depuis le même appareil.<br>
 <button id="essai">Faire arriver une commande</button><button id="zero">Remettre la démo à zéro</button></p>
 <script src="commun.js"></script>
+<script src="marketing.js"></script>
 <script>
 const $=s=>document.querySelector(s);
 const txt=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -155,13 +181,15 @@ function vStock(){
  <form id="ajout"><input type="text" id="nouveau" placeholder="Ajouter (ex. sel)" maxlength="60"><button>Ajouter</button></form></div></div></div>`;
 }
 function peindre(force){
- const L=lire(),sig=JSON.stringify([L,hpcStock(),hpcLire('hpc.courses',[]),pause(),son,vue,hpcJour()]);
+ const L=lire(),sig=JSON.stringify([L,hpcStock(),hpcLire('hpc.courses',[]),pause(),son,vue,hpcJour(),hpcLire('hpc.annonce','')]);
  if(sig===avant&&!force)return;avant=sig;
  $('#date').textContent='Henry Poulet Club · '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
  const n=L.filter(c=>c.statut==='nouvelle').length;
- $('#nav').innerHTML=[['commandes','🧾 Commandes',n],['chiffres','📊 Chiffres'],['stock','📦 Stock']].map(([k,t,b])=>`<button class="${k===vue?'on':''}" data-v="${k}">${t}${b?`<em>${b}</em>`:''}</button>`).join('');
+ $('#nav').innerHTML=[['commandes','🧾 Commandes',n],['chiffres','📊 Chiffres'],['stock','📦 Stock'],['publications','📣 Publications'],['boutique','🏪 Ma boutique']].map(([k,t,b])=>`<button class="${k===vue?'on':''}" data-v="${k}">${t}${b?`<em>${b}</em>`:''}</button>`).join('');
+ const actif=document.activeElement?.id;
  const ouvert=$('details')?.open,saisie=$('#nouveau')?.value,focus=document.activeElement?.id==='nouveau';
- $('#vue').innerHTML=(pause()?'<div class="alerte">⛔ En pause : vos clients ne peuvent plus commander sur le site. Touchez « Ouvertes » pour reprendre.</div>':'')+(vue==='commandes'?vCommandes(L):vue==='chiffres'?vChiffres(L):vStock());
+ $('#vue').innerHTML=(pause()?'<div class="alerte">⛔ En pause : vos clients ne peuvent plus commander sur le site. Touchez « Ouvertes » pour reprendre.</div>':'')+(vue==='commandes'?vCommandes(L):vue==='chiffres'?vChiffres(L):vue==='stock'?vStock():vue==='publications'?vPublications():vBoutique());
+ if(['ptexte','annonce'].includes(actif))$('#'+actif)?.focus();
  if(ouvert&&$('details'))$('details').open=true;
  if(saisie&&$('#nouveau')){$('#nouveau').value=saisie;if(focus)$('#nouveau').focus()}
  for(const [id,on] of [['#ouvert',!pause()],['#ferme',pause()]]){$(id).className=on?'on':'';$(id).textContent=(on?'● ':'')+(id==='#ouvert'?'Ouvertes':'En pause');$(id).setAttribute('aria-pressed',on)}
@@ -185,7 +213,7 @@ document.addEventListener('click',e=>{
  else if(d.id){if(d.s==='refusee'&&!confirm('Refuser cette commande ?'))return;const L=lire(),c=L.find(x=>x.id===d.id);if(c){c.statut=d.s;ecrire(L);if(d.s==='refusee')hpcBouger(c.ids,1);peindre()}}
 });
 document.addEventListener('change',e=>{if(e.target.dataset.c){const C=hpcLire('hpc.courses',[]);C[e.target.dataset.c].ok=e.target.checked;hpcEcrire('hpc.courses',C);peindre()}});
-document.addEventListener('submit',e=>{e.preventDefault();const t=$('#nouveau').value.trim();if(!t)return;const C=hpcLire('hpc.courses',[]);C.push({t,ok:false});$('#nouveau').value='';hpcEcrire('hpc.courses',C);peindre()});
+document.addEventListener('submit',e=>{if(e.target.id!=='ajout')return;e.preventDefault();const t=$('#nouveau').value.trim();if(!t)return;const C=hpcLire('hpc.courses',[]);C.push({t,ok:false});$('#nouveau').value='';hpcEcrire('hpc.courses',C);peindre()});
 // retour depuis le site : on ne redemande pas l'écran d'accueil (la sonnerie se réactive au premier toucher)
 if(sessionStorage.getItem('hpc.ouvert')){$('#debut').remove();addEventListener('pointerdown',()=>{try{audio=audio||new AudioContext();audio.resume()}catch(x){}},{once:true})}
 peindre(true);

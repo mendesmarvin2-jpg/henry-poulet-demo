@@ -47,7 +47,7 @@ function hpcDemo(force){
    total:montant?montant.toLocaleString('fr-FR',{style:'currency',currency:'EUR'})+(nc?' + à confirmer':''):'à confirmer'}}));
  hpcEcrire('hpc.courses',[{t:'Barquettes 1 kg',ok:false},{t:'Sacs kraft',ok:false},{t:'Crème pour le gratin',ok:false},{t:'Herbes de Provence',ok:true}]);
  hpcEcrire('hpc.pause',0);
- try{localStorage.removeItem('hpc.suivi');localStorage.removeItem('hpc.panier')}catch(e){}
+ try{localStorage.removeItem('hpc.suivi');localStorage.removeItem('hpc.panier');localStorage.removeItem('hpc.pubs');localStorage.removeItem('hpc.annonce')}catch(e){}
  hpcEcrire('hpc.demo',hpcJour());
 }
 hpcDemo();
