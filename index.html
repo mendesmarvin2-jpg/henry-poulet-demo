@@ -13,7 +13,6 @@
 body{background:var(--fond);color:var(--encre);font:16px/1.45 Figtree,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:50px}
 h1,h2,h3,.gros{font-family:var(--titre)}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.tri{height:7px;background:linear-gradient(90deg,#1b3a8c 33.3%,#fff 0 66.6%,#d5283b 0)}
 .haut{background:var(--nuit);color:#fff}
 .w{max-width:1180px;margin:0 auto;padding:0 18px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
@@ -26,6 +25,11 @@ nav button{flex:none;min-height:48px;padding:0 22px;border-radius:14px;font-weig
 nav button.on{background:#fff;color:var(--nuit)}
 nav em{font-style:normal;background:var(--rouge);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;font-size:13px}
 main.w{padding-top:20px}
+.choix{display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:rgba(255,255,255,.1)}
+.choix span{font-size:13px;font-weight:700;padding:0 10px;opacity:.8}
+.choix button{min-height:40px;padding:0 16px;border-radius:99px;font-weight:800;color:rgba(255,255,255,.6);transition:background .2s,color .2s}
+.choix button.on{color:#fff;background:var(--vert)}.choix button#ferme.on{background:var(--rouge)}
+.alerte{background:#fdeaec;color:#a3152a;border:2px solid var(--rouge);border-radius:16px;padding:14px 18px;font-weight:800;margin-bottom:16px}
 .colonnes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
 .col h2{font-size:18px;display:flex;align-items:center;gap:10px;padding:0 4px 12px}
 .col h2 i{width:12px;height:12px;border-radius:50%;background:var(--c)}.col h2 span{margin-left:auto;color:var(--gris)}
@@ -66,7 +70,6 @@ form button{background:var(--bleu);color:#fff;border-radius:12px;padding:0 18px;
 .course{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--trait);font-weight:600;cursor:pointer}.course input{width:22px;height:22px;accent-color:var(--vert)}.course.ok span{text-decoration:line-through;color:var(--gris)}
 .demo{margin-top:22px;text-align:center;font-size:13px;color:var(--gris)}.demo button{color:var(--bleu);font-weight:700;text-decoration:underline;margin:0 6px}
 .debut{position:fixed;inset:0;background:var(--nuit);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;z-index:9}
-.debut .tri{position:absolute;top:0;left:0;right:0}
 .debut h1{font-size:54px;margin:0}.debut p{opacity:.75;margin:10px auto 26px;max-width:36ch}
 .debut button,.debut a{display:flex;align-items:center;justify-content:center;width:290px;margin:10px auto;min-height:60px;border-radius:99px;font-weight:800;font-size:19px;text-decoration:none;transition:transform .3s var(--ressort)}
 .debut button{background:var(--rouge);color:#fff}.debut a{background:#fff;color:var(--nuit)}
@@ -78,16 +81,16 @@ button:active{transform:scale(.95)}
 </style>
 </head>
 <body>
-<div class="debut" id="debut"><div class="tri"></div><div>
+<div class="debut" id="debut"><div>
   <h1>Mon QG</h1><p>Henry Poulet Club<br>Vos commandes, vos chiffres et votre stock au même endroit.</p>
   <button id="commencer">🔔 Ouvrir mon QG</button>
   <a href="site.html">🍗 Voir mon site</a>
   <p style="font-size:13px;margin-top:18px">Démonstration : noms, numéros et chiffres inventés.</p>
 </div></div>
-<div class="haut"><div class="tri"></div>
+<div class="haut">
   <header class="w">
     <h1>Mon QG<small id="date"></small></h1>
-    <button class="pil" id="pause"></button>
+    <div class="choix" role="group" aria-label="Commandes en ligne"><span>Commandes en ligne</span><button id="ouvert" data-p="0">Ouvertes</button><button id="ferme" data-p="1">En pause</button></div>
     <button class="pil" id="son"></button>
     <a class="pil site" href="site.html" target="hpc-site">🍗 Voir mon site</a>
   </header>
@@ -158,10 +161,10 @@ function peindre(force){
  const n=L.filter(c=>c.statut==='nouvelle').length;
  $('#nav').innerHTML=[['commandes','🧾 Commandes',n],['chiffres','📊 Chiffres'],['stock','📦 Stock']].map(([k,t,b])=>`<button class="${k===vue?'on':''}" data-v="${k}">${t}${b?`<em>${b}</em>`:''}</button>`).join('');
  const ouvert=$('details')?.open,saisie=$('#nouveau')?.value,focus=document.activeElement?.id==='nouveau';
- $('#vue').innerHTML=vue==='commandes'?vCommandes(L):vue==='chiffres'?vChiffres(L):vStock();
+ $('#vue').innerHTML=(pause()?'<div class="alerte">⛔ En pause : vos clients ne peuvent plus commander sur le site. Touchez « Ouvertes » pour reprendre.</div>':'')+(vue==='commandes'?vCommandes(L):vue==='chiffres'?vChiffres(L):vStock());
  if(ouvert&&$('details'))$('details').open=true;
  if(saisie&&$('#nouveau')){$('#nouveau').value=saisie;if(focus)$('#nouveau').focus()}
- const p=$('#pause');p.textContent=pause()?'⛔ Commandes en pause':'✅ Je prends les commandes';p.className='pil '+(pause()?'non':'ok');
+ for(const [id,on] of [['#ouvert',!pause()],['#ferme',pause()]]){$(id).className=on?'on':'';$(id).textContent=(on?'● ':'')+(id==='#ouvert'?'Ouvertes':'En pause');$(id).setAttribute('aria-pressed',on)}
  $('#son').textContent=son?'🔔 Sonnerie':'🔕 Muet';
  document.title=(n?`(${n}) NOUVELLE · `:'')+'Mon QG · Henry Poulet Club';
 }
@@ -173,7 +176,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(b.id==='commencer'){try{audio=new AudioContext();audio.resume()}catch(x){}$('#debut').remove();sessionStorage.setItem('hpc.ouvert','1');ding()}
  else if(b.id==='son'){son=!son;peindre();if(son)ding()}
- else if(b.id==='pause'){hpcEcrire('hpc.pause',pause()?0:1);peindre()}
+ else if(d.p){hpcEcrire('hpc.pause',+d.p);peindre()}
  else if(b.id==='zero'){hpcDemo(true);connues=new Set(lire().map(c=>c.id));peindre(true)}
  else if(b.id==='essai'){const L=lire(),ids=[['poulet',1],['gratin',2]];L.push({id:'e'+Date.now(),num:L.length+1,nom:'Léa T.',tel:'06 39 98 90 14',mot:'',jour:hpcJour(),heure:'12h30',ids,lignes:ids.map(([k,q])=>[TOUS[k][1],q]),total:'à confirmer',montant:0,statut:'nouvelle'});ecrire(L);hpcBouger(ids,-1);vue='commandes';arrivees()}
  else if(d.v){vue=d.v;peindre()}
