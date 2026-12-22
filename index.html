@@ -5,19 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Mon QG · Henry Poulet Club</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bleu:#1b3a8c;--nuit:#101a38;--rouge:#d5283b;--fond:#f3f5fa;--carte:#fff;--trait:#e3e7f0;--encre:#141a2e;--gris:#636b83;--orange:#c2590c;--vert:#197a46;--ressort:cubic-bezier(.3,1.9,.45,1);--titre:'Bricolage Grotesque',-apple-system,sans-serif}
+:root{--bleu:#1b3a8c;--nuit:#101a38;--rouge:#d5283b;--fond:#f3f5fa;--carte:#fff;--trait:#e3e7f0;--encre:#141a2e;--gris:#636b83;--orange:#c2590c;--vert:#197a46;--ressort:cubic-bezier(.3,1.9,.45,1);--titre:-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--fond);color:var(--encre);font:16px/1.45 Figtree,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:50px}
+body{background:var(--fond);color:var(--encre);font:16px/1.45 -apple-system,BlinkMacSystemFont,'SF Pro Text','Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:50px}
 h1,h2,h3,.gros{font-family:var(--titre)}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .haut{background:var(--nuit);color:#fff}
 .w{max-width:1180px;margin:0 auto;padding:0 18px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 header.w{padding-top:18px;padding-bottom:14px}
-h1{font-size:28px;margin-right:auto;font-weight:800}h1 small{display:block;font:600 13px Figtree,sans-serif;opacity:.65}
+h1{font-size:28px;margin-right:auto;font-weight:800}h1 small{display:block;font:600 13px -apple-system,sans-serif;opacity:.65}
 .pil{min-height:46px;padding:0 18px;border-radius:99px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;background:rgba(255,255,255,.12);transition:transform .3s var(--ressort),box-shadow .3s}
 .pil.ok{background:var(--vert)}.pil.non{background:var(--rouge)}.pil.site{background:#fff;color:var(--nuit)}
 nav{display:flex;gap:6px;overflow-x:auto}nav.w{padding-bottom:14px;padding-top:4px}
@@ -38,7 +36,7 @@ main.w{padding-top:20px}
 .cmd{margin-bottom:12px;border-top:5px solid var(--c);transition:transform .35s var(--ressort),box-shadow .3s}
 .nouvelle .cmd{animation:bat 1.5s infinite}
 @keyframes bat{50%{box-shadow:0 0 0 5px rgba(213,40,59,.28)}}
-.quand{font:800 26px var(--titre)}.quand small{font:600 13px Figtree,sans-serif;color:var(--gris);margin-left:8px}
+.quand{font:800 26px var(--titre)}.quand small{font:600 13px -apple-system,sans-serif;color:var(--gris);margin-left:8px}
 .qui{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:2px 0 10px;font-weight:700}.qui a{color:var(--bleu);text-decoration:none}
 ul{list-style:none;border-top:1px dashed var(--trait);border-bottom:1px dashed var(--trait);padding:8px 0}
 li b{display:inline-block;min-width:34px;color:var(--bleu)}
@@ -96,6 +94,22 @@ h3.titre{margin:22px 0 12px;font-size:21px}
 .aide{color:var(--gris);font-size:14px;margin-top:8px}
 #dit{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);visibility:hidden;background:var(--nuit);color:#fff;padding:13px 22px;border-radius:99px;font-weight:700;z-index:20;transition:.35s var(--ressort);max-width:92%;text-align:center}
 #dit.on{transform:translate(-50%,0);visibility:visible}
+/* habillage Apple : fond clair, verre, pastilles (comme le QG de Marvin) */
+:root{--bleu:#0071e3;--nuit:#1d1d1f;--fond:#f5f5f7;--trait:rgba(0,0,0,.08);--encre:#1d1d1f;--gris:#6e6e73;--rouge:#e0352b;--orange:#c25e00;--vert:#248a3d}
+body{background:radial-gradient(900px 500px at 100% 0,#dce8ff,transparent 70%),radial-gradient(800px 500px at 0 10%,#fde7df,transparent 70%),var(--fond);background-attachment:fixed;letter-spacing:-.01em}
+h1,h2,h3{letter-spacing:-.025em;font-weight:700}
+.haut{background:rgba(255,255,255,.72);color:var(--encre);border-bottom:1px solid var(--trait);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+.pil{background:rgba(0,0,0,.05);font-weight:600}.pil.site{background:var(--bleu);color:#fff}.pil.ok,.pil.non{color:#fff}
+nav button{color:var(--gris);border-radius:99px;font-weight:600}nav button.on{background:var(--encre);color:#fff}
+.choix{background:rgba(0,0,0,.05)}.choix button{color:var(--gris);font-weight:600}
+.cmd,.boite{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:24px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px rgba(0,0,0,.06)}
+.cmd{border-top:5px solid var(--c)}
+.go,.publier,form button,.debut button{border-radius:99px;font-weight:600}
+input[type=text],textarea,.mini{background:#fff}
+.quand,.tuile b{font-weight:700;letter-spacing:-.03em}
+.debut{background:radial-gradient(700px 500px at 80% 0,#dce8ff,transparent 70%),radial-gradient(700px 500px at 10% 100%,#fde7df,transparent 70%),var(--fond);color:var(--encre)}
+.debut button{background:var(--bleu)}.debut a{background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.08)}
+#dit{background:rgba(29,29,31,.92)}
 @media(max-width:700px){.edit{grid-template-columns:1fr}.publier{margin-left:0;width:100%}}
 @media(hover:hover){.post:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,26,56,.13)}.res:hover,.publier:hover,.vignettes button:hover{transform:translateY(-3px)}}
 @media(hover:hover){.cmd:hover,.tuile:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,26,56,.13)}
