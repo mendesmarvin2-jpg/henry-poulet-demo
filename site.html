@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex"><!-- maquette : à retirer à la mise en ligne -->
+<title>Henry Poulet Club · Rôtisserie & traiteur à Carqueiranne</title>
+<meta name="description" content="Poulets fermiers rôtis, fait maison, à Carqueiranne. Commandez en ligne et retirez au rond-point de la Diligence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--creme:#fbf8f2;--carte:#fff;--encre:#141a2e;--doux:#636b83;--or:#c99b4a;--rouge:#d5283b;--bleu:#1b3a8c;--vert:#197a46;--trait:#e8e4da;
+--titre:'Bricolage Grotesque',-apple-system,sans-serif;--ressort:cubic-bezier(.3,1.9,.45,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:128px}
+body{background:var(--creme);color:var(--encre);font:16px/1.55 Figtree,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:90px}
+h1,h2,h3{font-family:var(--titre);line-height:1.1}
+a{color:inherit}
+img{display:block;max-width:100%}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1),background .2s}
+.btn:active,.plus:active,.chip:active{transform:scale(.94)}
+.plein{background:var(--rouge);color:#fff}.plein:hover{background:#b81e30}
+.clair{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.55)}
+.sombre{background:var(--bleu);color:#fff}
+header{position:sticky;top:0;z-index:20;background:rgba(251,248,242,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+header .w{display:flex;align-items:center;gap:12px;height:68px}
+.logo{width:48px;height:48px;border-radius:50%;flex:none;background:var(--or)}
+.nom{font-family:var(--titre);font-weight:900;font-size:19px;line-height:1.05;margin-right:auto}
+.nom small{display:block;font:600 10px/1.6 -apple-system,sans-serif;letter-spacing:.18em;color:var(--doux);text-transform:uppercase}
+header nav{display:flex;gap:22px;font-weight:600;margin-right:8px}header nav a{text-decoration:none}
+header .btn{min-height:42px;padding:0 18px}
+.fete{background:var(--bleu);color:#fff;text-align:center;font-size:14px;padding:9px 16px}
+.fete button{text-decoration:underline;font-weight:700}
+.hero{position:relative;min-height:min(78vh,680px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#3a2414}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,8,2,.08) 25%,rgba(15,8,2,.86))}
+.hero .w{position:relative;z-index:1;width:100%;padding-top:80px;padding-bottom:34px}
+.hero h1{font-size:clamp(40px,8vw,84px);font-weight:900;max-width:12ch;margin:14px 0 10px}
+.hero p{max-width:46ch;font-size:18px;opacity:.94}
+.pastille{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--encre);border-radius:99px;padding:6px 14px;font-weight:700;font-size:14px}
+.pastille i{width:10px;height:10px;border-radius:50%;background:var(--vert)}.pastille.ferme i{background:var(--rouge)}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.atouts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.atout{background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:16px;text-align:center;text-decoration:none}
+.atout b{display:block;font-family:var(--titre);font-size:22px}.atout span{color:var(--doux);font-size:13px}
+.chips{position:sticky;top:68px;z-index:15;background:var(--creme);padding:12px 0;margin-top:26px}
+.chips .w{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chip{flex:none;padding:10px 17px;border-radius:99px;background:var(--carte);border:1px solid var(--trait);font-weight:700;font-size:14px;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.chip.on{background:var(--bleu);color:#fff;border-color:var(--encre)}
+section{margin-top:44px}
+h2{font-size:clamp(30px,5vw,44px);font-weight:900}
+.sous{color:var(--doux);margin:6px 0 20px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.plat{background:var(--carte);border:1px solid var(--trait);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.plat>img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--trait)}
+.plat .c{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.plat h3{font-size:20px}.plat p{color:var(--doux);font-size:14px}
+.bas{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:8px}
+.prix{font-weight:800;font-size:18px}.prix.nc{font-size:13px;color:var(--bleu)}
+.plus{width:46px;height:46px;border-radius:50%;background:var(--bleu);color:#fff;font-size:24px;flex:none;transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
+.qte{display:flex;align-items:center;gap:4px;background:var(--creme);border-radius:99px;padding:3px;flex:none}
+.qte button{width:40px;height:40px;border-radius:50%;background:#fff;font-size:20px}.qte b{min-width:24px;text-align:center}
+.liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:10px}
+.ligne{display:flex;align-items:center;gap:14px;background:var(--carte);border:1px solid var(--trait);border-radius:18px;padding:12px 12px 12px 18px;min-height:72px}
+.ligne div:first-child{margin-right:auto}.ligne h3{font-size:17px}.ligne small{color:var(--doux)}
+.galerie{columns:4 220px;column-gap:12px}
+.galerie img{width:100%;margin-bottom:12px;border-radius:18px;cursor:zoom-in;background:var(--trait);min-height:120px}
+.avis{background:var(--bleu);color:#fff;border-radius:28px;padding:34px 24px;text-align:center}
+.avis .etoiles{color:#f5b93d;font-size:30px;letter-spacing:4px}.avis p{opacity:.8;margin:6px 0 20px}
+.infos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bloc{background:var(--carte);border:1px solid var(--trait);border-radius:24px;padding:24px}
+.bloc h3{font-size:22px;margin-bottom:12px}
+.h{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--trait);font-size:14.5px}.h:last-child{border:0}.h b{text-align:right}
+footer{text-align:center;color:var(--doux);font-size:13px;padding:40px 18px}
+.barre{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;transform:translate(-50%,160%);width:min(520px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;background:var(--bleu);color:#fff;border-radius:99px;padding:8px 8px 8px 22px;box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.barre.on{transform:translate(-50%,0)}
+.voile{position:fixed;inset:0;z-index:40;background:rgba(20,12,4,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.voile.on{opacity:1;pointer-events:auto}
+.feuille{position:fixed;z-index:50;left:50%;bottom:0;width:min(560px,100%);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--creme);border-radius:30px 30px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,105%);visibility:hidden;transition:transform .4s cubic-bezier(.3,1.1,.4,1),visibility .4s}
+.feuille.on{transform:translate(-50%,0);visibility:visible}
+.tete{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.x{width:42px;height:42px;border-radius:50%;background:var(--carte);font-size:18px;flex:none}
+.feuille h4{margin:20px 0 8px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--doux)}
+.choix{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.choix .chip{min-height:46px}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:14px 16px;border-radius:14px;border:1px solid var(--trait);background:#fff;margin-bottom:8px}
+input.err{border-color:var(--rouge);background:#fff1ee}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0;font-weight:800;font-size:22px}
+.note{font-size:13px;color:var(--doux);text-align:center;margin-top:10px}
+.large{width:100%}
+pre{white-space:pre-wrap;font:14px/1.6 ui-monospace,Menlo,monospace;background:var(--carte);border:1px dashed var(--or);border-radius:16px;padding:16px;margin-bottom:14px}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(10,6,2,.94);display:none;place-items:center;padding:18px;cursor:zoom-out}
+.zoom.on{display:grid}.zoom img{max-height:90vh;border-radius:14px}
+.toast{position:fixed;left:50%;top:80px;z-index:70;transform:translate(-50%,-20px);opacity:0;pointer-events:none;background:var(--vert);color:#fff;padding:10px 18px;border-radius:99px;font-weight:700;font-size:14px;transition:.3s;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:760px){header nav{display:none}header .btn{display:none}.infos{grid-template-columns:1fr}.liste{grid-template-columns:1fr}.hero{min-height:74vh}.atouts{gap:8px}.atout{padding:12px 6px}.atout b{font-size:18px}.actions .btn{flex:1 1 100%;white-space:nowrap}}
+.tri{height:7px;background:linear-gradient(90deg,#1b3a8c 33.3%,#fff 0 66.6%,#d5283b 0)}
+h2:after{content:"";display:block;width:84px;height:6px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,#1b3a8c 33.3%,#e4e4e4 0 66.6%,#d5283b 0)}
+.tete h2:after,.avis h2:after{display:none}
+header:after{content:"";display:block;height:5px;background:linear-gradient(90deg,#1b3a8c 33.3%,#fff 0 66.6%,#d5283b 0)}
+.plat,.ligne,.atout,.bloc,.chip,.galerie img{transition:transform .4s var(--ressort),box-shadow .3s,background .2s,color .2s}
+.plat,.atout,.bloc{position:relative;overflow:hidden}
+.plat:after,.atout:after{content:"";position:absolute;top:0;bottom:0;width:45%;left:-70%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+.plat>img{transition:transform .5s var(--ressort)}
+.epuise{opacity:.55}.sold{font-weight:800;font-size:13px;color:var(--rouge);background:#fdeaec;border-radius:99px;padding:7px 12px;white-space:nowrap}
+@media(hover:hover){
+ .plat:hover,.atout:hover,.bloc:hover{transform:translateY(-8px);box-shadow:0 20px 36px rgba(20,26,46,.16)}
+ .ligne:hover{transform:translateY(-5px);box-shadow:0 12px 24px rgba(20,26,46,.13)}
+ .plat:hover>img{transform:scale(1.06)}
+ .plat:hover:after,.atout:hover:after{left:130%;transition:left .8s ease}
+ .chip:hover,header nav a:hover,.btn:hover{transform:translateY(-4px)}
+ header nav a:hover{color:var(--rouge)}
+ .plus:hover{transform:scale(1.15) rotate(90deg);background:var(--rouge)}
+ .galerie img:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 16px 30px rgba(20,26,46,.2)}
+}
+header nav a{display:inline-block;transition:transform .35s var(--ressort),color .2s}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="tri"></div>
+<div class="fete">🎄 Horaires de fête : fermé les 26 et 27/12 et du 1er au 3/01 · <button data-va="infos">Voir</button></div>
+<header><div class="w">
+  <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#c29a57"/><circle cx="24" cy="24" r="20" fill="none" stroke="#1d1a16" stroke-width="1"/><text x="24" y="31" text-anchor="middle" font-family="Didot,Georgia,serif" font-weight="700" font-size="22" fill="#1d1a16">H</text></svg>
+  <div class="nom">Henry Poulet Club<small>Rôtisserie française</small></div>
+  <nav><a href="#rotisserie">La carte</a><a href="#photos">Photos</a><a href="#infos">Infos</a></nav>
+  <a class="btn plein" href="#rotisserie">Commander</a>
+</div></header>
+
+<div class="hero">
+  <img data-p="0" data-s="1600" alt="Poulets rôtis dorés">
+  <div class="w">
+    <span class="pastille" id="etat"><i></i><span></span></span>
+    <h1>Le poulet rôti comme on l'aime</h1>
+    <p>Poulets fermiers du Sud-Ouest et plats faits maison, à emporter au rond-point de la Diligence, à Carqueiranne.</p>
+    <div class="actions">
+      <a class="btn plein" href="#rotisserie">Commander en ligne</a>
+      <a class="btn clair" href="tel:+33494130127">📞 04 94 13 01 27</a>
+    </div>
+  </div>
+</div>
+
+<div class="w"><div class="atouts">
+  <a class="atout" href="#avis"><b>★ 5,0</b><span>32 avis Google</span></a>
+  <a class="atout" href="#rotisserie"><b>Fermier</b><span>du Sud-Ouest</span></a>
+  <a class="atout" href="#infos"><b>9h30–13h</b><span>du lundi au dimanche</span></a>
+</div></div>
+
+<div class="chips"><div class="w" id="chips"></div></div>
+<main class="w" id="carte"></main>
+
+<div class="w">
+  <section id="photos"><h2>À la rôtisserie</h2><p class="sous">Touchez une photo pour l'agrandir.</p>
+    <div class="galerie">
+      <img data-p="7" data-s="700" alt="La rôtissoire"><img data-p="1" data-s="700" alt="Poulets à la sortie du four"><img data-p="5" data-s="700" alt="Carottes fraîches">
+      <img data-p="8" data-s="700" alt="Gratin doré"><img data-p="2" data-s="700" alt="Pommes de terre rôties"><img data-p="4" data-s="700" alt="Jambonneau">
+      <img data-p="3" data-s="700" alt="Champignons persillés"><img data-p="0" data-s="700" alt="Poulets rôtis">
+    </div>
+  </section>
+
+  <section id="avis"><div class="avis">
+    <div class="etoiles">★★★★★</div><h2>5,0 sur Google</h2>
+    <p>32 avis. Le poulet rôti, le gratin dauphinois et les pommes de terre reviennent le plus souvent.</p>
+    <a class="btn plein" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Henry+poulet+club/@43.1091055,6.0469155,17z/data=!4m6!3m5!1s0x12c919e5927d4c09:0xbf7d155c5b3e16aa!8m2!3d43.1091055!4d6.0469155!16s%2Fg%2F11lz6k9f9b">Lire les avis</a>
+  </div></section>
+
+  <section id="infos"><h2>Nous trouver</h2><p class="sous">ZA Les Castors, rond-point de la Diligence, 83320 Carqueiranne</p>
+    <div class="infos">
+      <div class="bloc"><h3>🎄 Fêtes de fin d'année</h3>
+        <div class="h"><span>21 au 23 décembre</span><b>9h30 – 13h</b></div>
+        <div class="h"><span>24 décembre</span><b>9h30 – 13h<br>commandes : 16h – 18h</b></div>
+        <div class="h"><span>25 décembre</span><b>retrait seul, 10h – 11h</b></div>
+        <div class="h"><span>26 et 27 décembre</span><b>fermé</b></div>
+        <div class="h"><span>28 au 30 décembre</span><b>9h30 – 13h</b></div>
+        <div class="h"><span>31 décembre</span><b>sur commande, 9h30 – 13h</b></div>
+        <div class="h"><span>1er au 3 janvier</span><b>fermé</b></div>
+      </div>
+      <div class="bloc"><h3>Le reste de l'année</h3>
+        <div class="h"><span>Lundi au dimanche</span><b>9h30 – 13h</b></div>
+        <div class="actions">
+          <a class="btn sombre large" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=43.1091055,6.0469155">📍 Itinéraire</a>
+          <a class="btn sombre large" href="tel:+33494130127">📞 Appeler</a>
+          <a class="btn sombre large" target="_blank" rel="noopener" href="https://www.instagram.com/henry_pouletclub/">Instagram</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="tri" style="margin-top:48px"></div>
+<footer>Maquette de présentation, non officielle : prix et informations à valider par la boutique.<br><a href="index.html">Ouvrir Mon QG (démonstration)</a></footer>
+
+<div class="barre" id="barre"><b id="resume"></b><button class="btn plein" id="voir">Mon panier</button></div>
+<div class="voile" id="voile"></div>
+<div class="feuille" id="feuille" role="dialog" aria-modal="true" aria-label="Ma commande"></div>
+<div class="zoom" id="zoom"><img alt="" referrerpolicy="no-referrer"></div>
+<div class="toast" id="toast"></div>
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"Henry Poulet Club","servesCuisine":"Rôtisserie, traiteur","telephone":"+33494130127","address":{"@type":"PostalAddress","streetAddress":"ZA Les Castors, rond-point de la Diligence","postalCode":"83320","addressLocality":"Carqueiranne","addressCountry":"FR"},"geo":{"@type":"GeoCoordinates","latitude":43.1091055,"longitude":6.0469155},"openingHours":"Mo-Su 09:30-13:00"}</script>
+<script src="commun.js"></script>
+<script>
+// Photos de la fiche Google, affichées à distance pour la maquette (à remplacer par les originaux)
+const G='https://lh3.googleusercontent.com/gps-cs-s/';
+const P=['ALf8eb6-_0p4mOrC44fmnML877kg7o5TUoxdindYX_Yc8Xn0b51uOupM-ULJKwIxWXOdRlZcvpvqbZHFadIEJi0nK8T44h6ruVvW-5hiO3O3DbnjbZ9y0DmfA-I5xQUgio8dKsqIsylfpQWMKCSP','ALf8eb6lh1DNqfi6XfL5FENQl9JAc4xFbqJsZJXxMtY0r1PU5i5Qfgfo-Va1wIHd_3mBt5Ri08vBNPEG0ZvG9nIVLh9Gt7sdgueKkk4x5tY-i0-g9OwMtw37NPCvUTOCPInpuRwVnZJBVerfbXMV','ALf8eb4FpM_FiC_yPI0-zsRIGe16oEBhjUEVK0sOjvVKzq9YbgUMrKHSzy-jHNrlc31H37MH5amDl8LFzT_N37CqqYGuySzOVmYtTEgN3rYb5LRaOAO4w4B_rbkF6n66xO2ZnG-loAdFbW7RYlY','ALf8eb7NNZXD2l5VeGPNJCJnoSEQqi5bZKQVQ-IOfoHh9yBf_1U80WYI1KWcMJoLboGAgm8HRABpOS-ZN0J-t6DOhSLz3sm6-JRreDWbWee8DCoo-PxyfATTfSacTKgJWMwluNY9g2669LvZouI','ALf8eb58U7nbpJVkzbIIQ-bVGWRdlr70Z19c07to5DkYqqGsN1-sI4-SR2Kyc46Xk5J0EymMt_OA6OAX1wX9Pzk-43Pim9W_OlJ40t2uMEwB076TklhgEf8cJ-uPbUIfU59fgo7put51RYrPqnEU','ALf8eb4jsej4StaRaFLqkXC-zYhjFS8MrgU63v4a86zj9lLIft87f-ertNW80dzt4AFr-c4TkyRw3_QZBtNaTemUq_1R_WWEWPiOyp0xIKR8G7-vfsBoZBggjVyreY6w88vgFSlT2mogAu0pVYY','','ALf8eb6lDRFOrd4vutUg3hwEVL_gK_F7QsrLJGqRcG2h_VVps6jvHRKmBrXUwwDjnaA_4dD-zq4Zf-pPLY4UkRgOgRn2Qs1YVvJDajAkphVuCW6u1eiR5FGWHJvGxl7xEyMTD30fFEcOWeZP8MIt','ALf8eb4UVNCbWTRW-r3q_dWC7G-olvbn3hf4_HUvXkRFf15jBXzm8lC3L9qAe6bLHSpEh9uB3P5IHCoi7TH1Lq69jpU8eaqbJB305uteELs0XFpyFfE9sA0__UfsWU-K6OEnJ0oVXKBewpSpa4U'];
+const url=(i,s)=>G+P[i]+'=w'+s;
+const $=s=>document.querySelector(s);
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR'});
+const lire=()=>{try{const p=JSON.parse(localStorage.getItem('hpc.panier'))||{};for(const k in p)if(!TOUS[k])delete p[k];return p}catch(e){return{}}};
+let panier=lire(),choix={jour:null,heure:null},fiche={nom:'',tel:'',mot:''},vue='panier',suivi=null;
+try{suivi=localStorage.getItem('hpc.suivi')}catch(e){}
+
+const prix=p=>p[3]==null?'<span class="prix nc">Prix en boutique</span>':`<span class="prix">${eur(p[3])}${p[5]||''}</span>`;
+const bouton=id=>hpcReste(id)<1&&!panier[id]?'<span class="sold">Épuisé</span>':panier[id]?`<div class="qte"><button data-m="${id}" aria-label="Retirer">−</button><b>${panier[id]}</b><button data-p1="${id}" aria-label="Ajouter">+</button></div>`
+ :`<button class="plus" data-p1="${id}" aria-label="Ajouter ${TOUS[id][1].replace(/"/g,'')}">+</button>`;
+function carte(){
+ $('#carte').innerHTML=CARTE.map(c=>`<section id="${c.id}"><h2>${c.titre}</h2><p class="sous">${c.sous}</p><div class="${c.cartes?'grille':'liste'}">${c.plats.map(p=>
+  c.cartes?`<article class="plat">${p[4]!=null?`<img src="${url(p[4],700)}" referrerpolicy="no-referrer" loading="lazy" alt="${p[1]}">`:''}<div class="c"><h3>${p[1]}</h3><p>${p[2]}</p><div class="bas">${prix(p)}<span data-b="${p[0]}">${bouton(p[0])}</span></div></div></article>`
+  :`<div class="ligne"><div><h3>${p[1]}</h3>${prix(p)}${p[2]?`<br><small>${p[2]}</small>`:''}</div><span data-b="${p[0]}">${bouton(p[0])}</span></div>`).join('')}</div></section>`).join('');
+ $('#chips').innerHTML=CARTE.map(c=>`<a class="chip" href="#${c.id}">${c.titre}</a>`).join('');
+}
+const nb=()=>Object.values(panier).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(panier).reduce((t,[k,q])=>t+(TOUS[k][3]||0)*q,0);
+const inconnu=()=>Object.keys(panier).some(k=>TOUS[k][3]==null);
+const totalTexte=()=>total()?eur(total())+(inconnu()?' + à confirmer':''):'à confirmer';
+function maj(){
+ for(const k in panier){const r=hpcReste(k);if(panier[k]>r){r?panier[k]=r:delete panier[k]}}
+ try{localStorage.setItem('hpc.panier',JSON.stringify(panier))}catch(e){}
+ document.querySelectorAll('[data-b]').forEach(e=>e.innerHTML=bouton(e.dataset.b));
+ const c=maCommande();
+ $('#barre').classList.toggle('on',nb()>0||!!c);
+ $('#voir').textContent=nb()?'Mon panier':'Suivre';
+ if(!nb()&&c)$('#resume').textContent=`Commande n° ${c.num} · ${ETATS[c.statut]}`;
+ if(nb())$('#resume').textContent=`${nb()} article${nb()>1?'s':''}${total()?' · '+eur(total())+(inconnu()?' +':''):''}`;
+ if($('#feuille').classList.contains('on'))feuille();
+}
+/* ---- horaires ---- */
+const cle=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const FERME=['2026-12-25','2026-12-26','2026-12-27','2027-01-01','2027-01-02','2027-01-03'];
+function creneaux(d){
+ if(FERME.includes(cle(d)))return[];
+ const now=new Date(),out=[];
+ for(let m=570;m<=750;m+=30){const t=new Date(d);t.setHours(0,m,0,0);if(t-now>36e5)out.push(`${Math.floor(m/60)}h${String(m%60).padStart(2,'0')}`)}
+ return out;
+}
+function jours(){const out=[];for(let i=0;out.length<6&&i<20;i++){const d=new Date();d.setDate(d.getDate()+i);const c=creneaux(d);
+ if(c.length)out.push({k:cle(d),nom:i===0?'Aujourd\'hui':i===1?'Demain':d.toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}),c})}return out}
+function etat(){
+ const n=new Date(),m=n.getHours()*60+n.getMinutes(),f=FERME.includes(cle(n)),o=!f&&m>=570&&m<780;
+ $('#etat').classList.toggle('ferme',!o);
+ $('#etat span').textContent=o?'Ouvert jusqu\'à 13h':!f&&m<570?'Ouvre à 9h30':'Fermé · commandez pour plus tard';
+}
+/* ---- panier ---- */
+const echappe=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const commandes=()=>{try{return JSON.parse(localStorage.getItem('hpc.commandes'))||[]}catch(e){return[]}};
+const maCommande=()=>commandes().find(c=>c.id===suivi&&c.statut!=='retiree');
+const pause=()=>!!hpcLire('hpc.pause',0);
+const ETATS={nouvelle:'envoyée',preparation:'en préparation',prete:'prête !',retiree:'retirée',refusee:'refusée'};
+function envoyer(){
+ const L=commandes(),j=choix.jour;suivi='c'+Date.now();
+ L.push({id:suivi,num:L.length+1,nom:fiche.nom.trim(),tel:fiche.tel.trim(),mot:fiche.mot.trim(),jour:j,heure:choix.heure,
+  lignes:Object.entries(panier).map(([k,q])=>[TOUS[k][1],q]),total:totalTexte(),montant:total(),ids:Object.entries(panier),statut:'nouvelle'});
+ localStorage.setItem('hpc.commandes',JSON.stringify(L));localStorage.setItem('hpc.suivi',suivi);
+ hpcBouger(Object.entries(panier),-1);
+ panier={};vue='suivi';maj();$('#feuille').scrollTop=0;
+}
+const tete=t=>`<div class="tete"><h2>${t}</h2><button class="x" data-fermer aria-label="Fermer">✕</button></div>`;
+function feuille(){
+ const f=$('#feuille'),y=f.scrollTop;
+ if(vue==='suivi'){const c=commandes().find(x=>x.id===suivi);if(!c){vue='panier';return feuille()}
+  const E=[['nouvelle','Commande envoyée'],['preparation','En préparation'],['prete','Prête à retirer'],['retiree','Remise. Bon appétit !']],n=E.findIndex(e=>e[0]===c.statut);
+  f.innerHTML=tete('Commande n° '+c.num)+(c.statut==='refusee'?`<p class="sous">La boutique ne peut pas la préparer. Appelez-la.</p>`:E.map((e,i)=>`<div class="ligne" style="margin-bottom:8px;${i>n?'opacity:.4':''}"><div><h3>${i<=n?'✅':'⚪️'} ${e[1]}</h3></div></div>`).join(''))+
+  `<div class="total"><span>${echappe(c.heure)}</span><span>${echappe(c.total)}</span></div><p class="sous">Commande d'essai : rien à payer.</p>
+   <a class="btn sombre large" href="tel:+33494130127">📞 Appeler la boutique</a>`;return}
+ if(!nb()){f.innerHTML=tete('Ma commande')+'<p class="sous">Votre panier est vide.</p><button class="btn sombre large" data-fermer>Voir la carte</button>';return}
+ const J=jours();if(!J.some(j=>j.k===choix.jour))choix.jour=J[0].k;
+ const C=J.find(j=>j.k===choix.jour).c;if(!C.includes(choix.heure))choix.heure=null;
+ f.innerHTML=tete('Ma commande')+Object.keys(panier).map(k=>`<div class="ligne" style="margin-bottom:8px"><div><h3>${TOUS[k][1]}</h3>${prix(TOUS[k])}</div><span>${bouton(k)}</span></div>`).join('')+
+  `<h4>Quel jour ?</h4><div class="choix">${J.map(j=>`<button class="chip ${j.k===choix.jour?'on':''}" data-j="${j.k}">${j.nom}</button>`).join('')}</div>
+   <h4 id="th">À quelle heure ?</h4><div class="choix">${C.map(h=>`<button class="chip ${h===choix.heure?'on':''}" data-h="${h}">${h}</button>`).join('')}</div>
+   <h4>Vos coordonnées</h4>
+   <input id="nom" autocomplete="name" placeholder="Votre prénom" value="${echappe(fiche.nom)}">
+   <input id="tel" type="tel" autocomplete="tel" placeholder="Votre téléphone" value="${echappe(fiche.tel)}">
+   <textarea id="mot" rows="2" placeholder="Un mot pour la boutique (facultatif)">${echappe(fiche.mot)}</textarea>
+   <div class="total"><span>Total</span><span>${totalTexte()}</span></div>
+   ${pause()?'<p class="note"><b>La boutique ne prend pas de commandes pour le moment.</b></p>':'<button class="btn plein large" id="valider">Envoyer ma commande</button>'}
+   <p class="note">Démonstration : rien à payer.</p>`;
+ f.scrollTop=y;
+}
+function ouvrir(o){vue=!nb()&&maCommande()?'suivi':'panier';$('#feuille').classList.toggle('on',o);$('#voile').classList.toggle('on',o);document.body.style.overflow=o?'hidden':'';if(o){$('#feuille').scrollTop=0;feuille()}}
+let tm;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>e.classList.remove('on'),1600)}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button,a,img');if(!b)return;const d=b.dataset;
+ if(d.p1){if((panier[d.p1]||0)>=hpcReste(d.p1))toast('Plus de stock');else{if(!panier[d.p1])toast('Ajouté au panier ✓');panier[d.p1]=(panier[d.p1]||0)+1;maj()}}
+ else if(d.m){if(--panier[d.m]<1)delete panier[d.m];maj()}
+ else if(b.id==='voir')ouvrir(true);
+ else if('fermer'in d)ouvrir(false);
+ else if(d.j){choix.jour=d.j;feuille()}
+ else if(d.h){choix.heure=d.h;feuille()}
+ else if(d.va)document.getElementById(d.va).scrollIntoView();
+ else if(b.id==='valider'){
+  const n=$('#nom'),t=$('#tel');n.classList.toggle('err',!fiche.nom.trim());t.classList.toggle('err',fiche.tel.replace(/\D/g,'').length<10);
+  if(!choix.heure){toast('Choisissez une heure');$('#th').scrollIntoView({block:'center'})}
+  else if(n.classList.contains('err')){toast('Il manque votre prénom');n.focus()}
+  else if(t.classList.contains('err')){toast('Numéro incomplet');t.focus()}
+  else if(!pause())envoyer();
+ }
+ else if(b.id==='retour'){vue='panier';feuille()}
+ else if(b.closest('.galerie')){$('#zoom img').src=b.src.replace(/=w\d+$/,'=w1600');$('#zoom').classList.add('on')}
+});
+$('#zoom').onclick=()=>$('#zoom').classList.remove('on');
+$('#voile').onclick=()=>ouvrir(false);
+document.addEventListener('input',e=>{if(e.target.id in fiche){fiche[e.target.id]=e.target.value;e.target.classList.remove('err')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){ouvrir(false);$('#zoom').classList.remove('on')}});
+
+document.querySelectorAll('img[data-p]').forEach(i=>{i.referrerPolicy='no-referrer';i.src=url(+i.dataset.p,+i.dataset.s)});
+addEventListener('storage',()=>maj());
+carte();maj();etat();setInterval(etat,60000);
+const obs=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;document.querySelectorAll('#chips .chip').forEach(c=>{const on=c.hash==='#'+x.target.id;c.classList.toggle('on',on);if(on)c.parentNode.scrollTo({left:c.offsetLeft-40,behavior:'smooth'})})}),{rootMargin:'-30% 0px -65% 0px'});
+document.querySelectorAll('#carte section').forEach(s=>obs.observe(s));
+</script>
+</body>
+</html>

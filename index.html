@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mon QG · Henry Poulet Club</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bleu:#1b3a8c;--nuit:#101a38;--rouge:#d5283b;--fond:#f3f5fa;--carte:#fff;--trait:#e3e7f0;--encre:#141a2e;--gris:#636b83;--orange:#c2590c;--vert:#197a46;--ressort:cubic-bezier(.3,1.9,.45,1);--titre:'Bricolage Grotesque',-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--fond);color:var(--encre);font:16px/1.45 Figtree,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:50px}
+h1,h2,h3,.gros{font-family:var(--titre)}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.tri{height:7px;background:linear-gradient(90deg,#1b3a8c 33.3%,#fff 0 66.6%,#d5283b 0)}
+.haut{background:var(--nuit);color:#fff}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+header.w{padding-top:18px;padding-bottom:14px}
+h1{font-size:28px;margin-right:auto;font-weight:800}h1 small{display:block;font:600 13px Figtree,sans-serif;opacity:.65}
+.pil{min-height:46px;padding:0 18px;border-radius:99px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:inherit;background:rgba(255,255,255,.12);transition:transform .3s var(--ressort),box-shadow .3s}
+.pil.ok{background:var(--vert)}.pil.non{background:var(--rouge)}.pil.site{background:#fff;color:var(--nuit)}
+nav{display:flex;gap:6px;overflow-x:auto}nav.w{padding-bottom:14px;padding-top:4px}
+nav button{flex:none;min-height:48px;padding:0 22px;border-radius:14px;font-weight:800;color:rgba(255,255,255,.72);display:flex;align-items:center;gap:8px;transition:transform .3s var(--ressort),background .2s}
+nav button.on{background:#fff;color:var(--nuit)}
+nav em{font-style:normal;background:var(--rouge);color:#fff;border-radius:99px;min-width:22px;padding:0 6px;font-size:13px}
+main.w{padding-top:20px}
+.colonnes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+.col h2{font-size:18px;display:flex;align-items:center;gap:10px;padding:0 4px 12px}
+.col h2 i{width:12px;height:12px;border-radius:50%;background:var(--c)}.col h2 span{margin-left:auto;color:var(--gris)}
+.nouvelle{--c:var(--rouge)}.preparation{--c:var(--orange)}.prete{--c:var(--vert)}
+.cmd,.boite{background:var(--carte);border:1px solid var(--trait);border-radius:20px;padding:18px;box-shadow:0 2px 8px rgba(16,26,56,.05)}
+.cmd{margin-bottom:12px;border-top:5px solid var(--c);transition:transform .35s var(--ressort),box-shadow .3s}
+.nouvelle .cmd{animation:bat 1.5s infinite}
+@keyframes bat{50%{box-shadow:0 0 0 5px rgba(213,40,59,.28)}}
+.quand{font:800 26px var(--titre)}.quand small{font:600 13px Figtree,sans-serif;color:var(--gris);margin-left:8px}
+.qui{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin:2px 0 10px;font-weight:700}.qui a{color:var(--bleu);text-decoration:none}
+ul{list-style:none;border-top:1px dashed var(--trait);border-bottom:1px dashed var(--trait);padding:8px 0}
+li b{display:inline-block;min-width:34px;color:var(--bleu)}
+.mot{background:#fff6d6;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:14px}
+.total{font-weight:800;padding:10px 0;text-align:right}
+.go{width:100%;min-height:54px;border-radius:14px;color:#fff;font-weight:800;font-size:17px;background:var(--c);transition:transform .3s var(--ressort),filter .2s}
+.petit{width:100%;margin-top:6px;color:var(--gris);font-size:14px;min-height:34px}
+.vide{color:var(--gris);text-align:center;padding:30px 8px;border:2px dashed var(--trait);border-radius:20px}
+details{margin-top:18px}summary{font-weight:800;cursor:pointer}
+details p{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--trait);margin-top:8px}
+.tuiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px}
+.tuile{transition:transform .35s var(--ressort),box-shadow .3s}
+.tuile span{color:var(--gris);font-weight:600;font-size:14px}.tuile b{display:block;font:800 32px var(--titre);color:var(--bleu)}
+.deux{display:grid;grid-template-columns:3fr 2fr;gap:14px;align-items:start}
+.boite h3{font-size:19px;margin-bottom:14px}
+.barres{display:flex;align-items:flex-end;gap:10px;height:220px}
+.barres div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px;font-size:12px;color:var(--gris);font-weight:700}
+.barres i{width:100%;max-width:56px;border-radius:10px 10px 4px 4px;background:#b9c5ea;transition:filter .2s}.barres div:last-child i{background:var(--bleu)}.barres div:hover i{filter:brightness(.85)}
+.top{margin-bottom:12px;font-weight:600}.top span{display:flex;justify-content:space-between;gap:8px;font-size:14px}.top i{display:block;height:8px;border-radius:9px;background:var(--rouge);margin-top:4px}
+.ligne{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 0;border-top:1px solid var(--trait)}
+.ligne .n{margin-right:auto;font-weight:700;min-width:150px;flex:1}
+.etq{font-size:13px;font-weight:800;padding:4px 11px;border-radius:99px;background:#e6f5ec;color:var(--vert)}.etq.bas{background:#fff0e2;color:var(--orange)}.etq.zero{background:#fdeaec;color:var(--rouge)}
+.qte{display:flex;align-items:center;background:var(--fond);border-radius:99px;padding:3px}
+.qte button{width:42px;height:42px;border-radius:50%;background:#fff;font-size:22px;box-shadow:0 1px 4px rgba(0,0,0,.12);transition:transform .3s var(--ressort)}
+.qte b{min-width:40px;text-align:center;font-size:18px}
+.mini{min-height:40px;padding:0 14px;border-radius:99px;border:1px solid var(--trait);font-weight:700;font-size:14px;width:130px;transition:transform .3s var(--ressort)}
+form{display:flex;gap:8px;margin-top:12px}input[type=text]{flex:1;min-width:0;font:inherit;padding:12px 14px;border-radius:12px;border:1px solid var(--trait)}
+form button{background:var(--bleu);color:#fff;border-radius:12px;padding:0 18px;font-weight:800}
+.course{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--trait);font-weight:600;cursor:pointer}.course input{width:22px;height:22px;accent-color:var(--vert)}.course.ok span{text-decoration:line-through;color:var(--gris)}
+.demo{margin-top:22px;text-align:center;font-size:13px;color:var(--gris)}.demo button{color:var(--bleu);font-weight:700;text-decoration:underline;margin:0 6px}
+.debut{position:fixed;inset:0;background:var(--nuit);color:#fff;display:grid;place-items:center;text-align:center;padding:24px;z-index:9}
+.debut .tri{position:absolute;top:0;left:0;right:0}
+.debut h1{font-size:54px;margin:0}.debut p{opacity:.75;margin:10px auto 26px;max-width:36ch}
+.debut button,.debut a{display:flex;align-items:center;justify-content:center;width:290px;margin:10px auto;min-height:60px;border-radius:99px;font-weight:800;font-size:19px;text-decoration:none;transition:transform .3s var(--ressort)}
+.debut button{background:var(--rouge);color:#fff}.debut a{background:#fff;color:var(--nuit)}
+@media(hover:hover){.cmd:hover,.tuile:hover{transform:translateY(-6px);box-shadow:0 16px 30px rgba(16,26,56,.13)}
+ .pil:hover,nav button:hover,.mini:hover,.debut button:hover,.debut a:hover{transform:translateY(-3px)}.go:hover{transform:translateY(-2px);filter:brightness(1.08)}.qte button:hover{transform:scale(1.12)}}
+button:active{transform:scale(.95)}
+@media(max-width:860px){.colonnes,.deux{grid-template-columns:1fr}.tuiles{grid-template-columns:1fr 1fr}.tuile b{font-size:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="debut" id="debut"><div class="tri"></div><div>
+  <h1>Mon QG</h1><p>Henry Poulet Club<br>Vos commandes, vos chiffres et votre stock au même endroit.</p>
+  <button id="commencer">🔔 Ouvrir mon QG</button>
+  <a href="site.html">🍗 Voir mon site</a>
+  <p style="font-size:13px;margin-top:18px">Démonstration : noms, numéros et chiffres inventés.</p>
+</div></div>
+<div class="haut"><div class="tri"></div>
+  <header class="w">
+    <h1>Mon QG<small id="date"></small></h1>
+    <button class="pil" id="pause"></button>
+    <button class="pil" id="son"></button>
+    <a class="pil site" href="site.html" target="hpc-site">🍗 Voir mon site</a>
+  </header>
+  <nav class="w" id="nav"></nav>
+</div>
+<main class="w" id="vue"></main>
+<p class="demo w">Démonstration : noms, numéros et chiffres inventés. Les commandes passées sur le site arrivent ici, depuis le même appareil.<br>
+<button id="essai">Faire arriver une commande</button><button id="zero">Remettre la démo à zéro</button></p>
+<script src="commun.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const txt=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=n=>n.toLocaleString('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:n%1?2:0});
+const lire=()=>hpcLire('hpc.commandes',[]),ecrire=l=>hpcEcrire('hpc.commandes',l);
+const pause=()=>!!hpcLire('hpc.pause',0);
+const COLS=[['nouvelle','Nouvelles','Accepter','preparation'],['preparation','En préparation','C\'est prêt','prete'],['prete','Prêtes','Remise au client','retiree']];
+// journées passées inventées, pour montrer à quoi ressembleront les chiffres
+const PASSE=[[6,412,17],[5,388,15],[4,455,19],[3,521,22],[2,873,31],[1,946,34]];
+const TOPS={saucisse:61,poulet:148,gratin:97,pdt:88,jambonneau:42,travers:37,oeufs:74,cesar:19};
+let audio=null,son=true,vue='commandes',avant='';
+function ding(){
+ if(!audio||!son)return;
+ [0,.22,.44].forEach((t,i)=>{const o=audio.createOscillator(),g=audio.createGain(),d=audio.currentTime+t;o.frequency.value=[880,1175,1568][i];
+  g.gain.setValueAtTime(.001,d);g.gain.exponentialRampToValueAtTime(.5,d+.02);g.gain.exponentialRampToValueAtTime(.001,d+.6);o.connect(g).connect(audio.destination);o.start(d);o.stop(d+.65)});
+}
+const jour=k=>k===hpcJour()?'aujourd\'hui':new Date(k+'T12:00').toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
+const bloc=(c,col)=>`<div class="cmd">
+ <div class="quand">${txt(c.heure)}<small>${jour(c.jour)} · n° ${c.num}</small></div>
+ <div class="qui"><span>${txt(c.nom)}</span><a href="tel:${txt(c.tel).replace(/ /g,'')}">📞 ${txt(c.tel)}</a></div>
+ <ul>${c.lignes.map(([n,q])=>`<li><b>${q} ×</b>${txt(n)}</li>`).join('')}</ul>
+ ${c.mot?`<div class="mot">💬 ${txt(c.mot)}</div>`:''}
+ <div class="total">${txt(c.total)}</div>
+ <button class="go" data-id="${c.id}" data-s="${col[3]}">${col[2]}</button>
+ ${col[0]==='nouvelle'?`<button class="petit" data-id="${c.id}" data-s="refusee">Refuser la commande</button>`:''}
+</div>`;
+function vCommandes(L){
+ const tri=(a,b)=>(a.jour+a.heure.padStart(5,'0')).localeCompare(b.jour+b.heure.padStart(5,'0'));
+ const fin=L.filter(c=>c.statut==='retiree'||c.statut==='refusee');
+ return `<div class="colonnes">${COLS.map(col=>{const l=L.filter(c=>c.statut===col[0]).sort(tri);
+  return `<div class="col ${col[0]}"><h2><i></i>${col[1]}<span>${l.length}</span></h2>${l.map(c=>bloc(c,col)).join('')||'<div class="vide">Rien pour le moment</div>'}</div>`}).join('')}</div>
+ <details class="boite"><summary>Terminées (${fin.length})</summary>${fin.slice().reverse().map(c=>`<p><span>n° ${c.num} · ${txt(c.nom)}</span><span>${c.statut==='refusee'?'Refusée':'Remise'} · ${txt(c.total)}</span></p>`).join('')}</details>`;
+}
+function vChiffres(L){
+ const auj=L.filter(c=>c.jour===hpcJour()&&c.statut!=='refusee'),ca=auj.reduce((t,c)=>t+c.montant,0);
+ const jours=PASSE.map(([n,m,q])=>{const d=new Date();d.setDate(d.getDate()-n);return[d.toLocaleDateString('fr-FR',{weekday:'short'}),m,q]});
+ jours.push(['Auj.',ca,auj.length]);
+ const sem=jours.reduce((t,j)=>t+j[1],0),nb=jours.reduce((t,j)=>t+j[2],0),max=Math.max(...jours.map(j=>j[1]),1);
+ const top={...TOPS};auj.forEach(c=>(c.ids||[]).forEach(([k,q])=>top[k]=(top[k]||0)+q));
+ const T=Object.entries(top).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ return `<div class="tuiles">${[['Aujourd\'hui',eur(ca)],['Commandes du jour',auj.length],['Panier moyen',eur(Math.round(sem/Math.max(nb,1)*100)/100)],['Sur 7 jours',eur(Math.round(sem))]].map(([a,b])=>`<div class="boite tuile"><span>${a}</span><b>${b}</b></div>`).join('')}</div>
+ <div class="deux"><div class="boite"><h3>Ventes des 7 derniers jours</h3><div class="barres">${jours.map(j=>`<div>${Math.round(j[1])} €<i style="height:${Math.max(j[1]/max*80,2)}%"></i>${j[0]}</div>`).join('')}</div></div>
+ <div class="boite"><h3>Ce qui part le mieux</h3>${T.map(([k,q])=>`<div class="top"><span>${TOUS[k][1]}<b>${q}</b></span><i style="width:${q/T[0][1]*100}%"></i></div>`).join('')}</div></div>`;
+}
+function vStock(){
+ const S=hpcStock(),C=hpcLire('hpc.courses',[]);
+ const etat=s=>s.off||s.q===0?['zero','Épuisé']:s.q<=4?['bas','Bientôt épuisé']:['','En stock'];
+ const manque=Object.keys(S).filter(k=>etat(S[k])[0]).map(k=>TOUS[k][1]);
+ return `<div class="deux"><div>${CARTE.filter(c=>c.plats.some(p=>S[p[0]])).map(c=>`<div class="boite" style="margin-bottom:14px"><h3>${c.titre}</h3>${c.plats.filter(p=>S[p[0]]).map(p=>{const k=p[0],s=S[k],e=etat(s);
+   return `<div class="ligne"><span class="n">${p[1]}</span><span class="etq ${e[0]}">${e[1]}</span><div class="qte"><button data-st="${k}" data-d="-1" aria-label="Un de moins">−</button><b>${s.q}</b><button data-st="${k}" data-d="1" aria-label="Un de plus">+</button></div><button class="mini" data-off="${k}">${s.off?'Remettre':'Retirer du site'}</button></div>`}).join('')}</div>`).join('')}</div>
+ <div><div class="boite" style="margin-bottom:14px"><h3>⚠️ À surveiller</h3>${manque.length?manque.map(n=>`<div class="course" style="cursor:default">${n}</div>`).join(''):'<p>Tout va bien.</p>'}</div>
+ <div class="boite"><h3>🛒 Ce qu'il me manque</h3>${C.map((x,i)=>`<label class="course ${x.ok?'ok':''}"><input type="checkbox" data-c="${i}" ${x.ok?'checked':''}><span>${txt(x.t)}</span></label>`).join('')}
+ <form id="ajout"><input type="text" id="nouveau" placeholder="Ajouter (ex. sel)" maxlength="60"><button>Ajouter</button></form></div></div></div>`;
+}
+function peindre(force){
+ const L=lire(),sig=JSON.stringify([L,hpcStock(),hpcLire('hpc.courses',[]),pause(),son,vue,hpcJour()]);
+ if(sig===avant&&!force)return;avant=sig;
+ $('#date').textContent='Henry Poulet Club · '+new Date().toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+ const n=L.filter(c=>c.statut==='nouvelle').length;
+ $('#nav').innerHTML=[['commandes','🧾 Commandes',n],['chiffres','📊 Chiffres'],['stock','📦 Stock']].map(([k,t,b])=>`<button class="${k===vue?'on':''}" data-v="${k}">${t}${b?`<em>${b}</em>`:''}</button>`).join('');
+ const ouvert=$('details')?.open,saisie=$('#nouveau')?.value,focus=document.activeElement?.id==='nouveau';
+ $('#vue').innerHTML=vue==='commandes'?vCommandes(L):vue==='chiffres'?vChiffres(L):vStock();
+ if(ouvert&&$('details'))$('details').open=true;
+ if(saisie&&$('#nouveau')){$('#nouveau').value=saisie;if(focus)$('#nouveau').focus()}
+ const p=$('#pause');p.textContent=pause()?'⛔ Commandes en pause':'✅ Je prends les commandes';p.className='pil '+(pause()?'non':'ok');
+ $('#son').textContent=son?'🔔 Sonnerie':'🔕 Muet';
+ document.title=(n?`(${n}) NOUVELLE · `:'')+'Mon QG · Henry Poulet Club';
+}
+let connues=new Set(lire().map(c=>c.id));
+function arrivees(){const L=lire();if(L.some(c=>!connues.has(c.id)&&c.statut==='nouvelle'))ding();L.forEach(c=>connues.add(c.id));peindre()}
+addEventListener('storage',arrivees);setInterval(arrivees,2000);
+setInterval(()=>{if(lire().some(c=>c.statut==='nouvelle'))ding()},10000);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='commencer'){try{audio=new AudioContext();audio.resume()}catch(x){}$('#debut').remove();sessionStorage.setItem('hpc.ouvert','1');ding()}
+ else if(b.id==='son'){son=!son;peindre();if(son)ding()}
+ else if(b.id==='pause'){hpcEcrire('hpc.pause',pause()?0:1);peindre()}
+ else if(b.id==='zero'){hpcDemo(true);connues=new Set(lire().map(c=>c.id));peindre(true)}
+ else if(b.id==='essai'){const L=lire(),ids=[['poulet',1],['gratin',2]];L.push({id:'e'+Date.now(),num:L.length+1,nom:'Léa T.',tel:'06 39 98 90 14',mot:'',jour:hpcJour(),heure:'12h30',ids,lignes:ids.map(([k,q])=>[TOUS[k][1],q]),total:'à confirmer',montant:0,statut:'nouvelle'});ecrire(L);hpcBouger(ids,-1);vue='commandes';arrivees()}
+ else if(d.v){vue=d.v;peindre()}
+ else if(d.st){const S=hpcStock();S[d.st].q=Math.max(0,S[d.st].q+ +d.d);hpcEcrire('hpc.stock',S);peindre()}
+ else if(d.off){const S=hpcStock();S[d.off].off=!S[d.off].off;hpcEcrire('hpc.stock',S);peindre()}
+ else if(d.id){if(d.s==='refusee'&&!confirm('Refuser cette commande ?'))return;const L=lire(),c=L.find(x=>x.id===d.id);if(c){c.statut=d.s;ecrire(L);if(d.s==='refusee')hpcBouger(c.ids,1);peindre()}}
+});
+document.addEventListener('change',e=>{if(e.target.dataset.c){const C=hpcLire('hpc.courses',[]);C[e.target.dataset.c].ok=e.target.checked;hpcEcrire('hpc.courses',C);peindre()}});
+document.addEventListener('submit',e=>{e.preventDefault();const t=$('#nouveau').value.trim();if(!t)return;const C=hpcLire('hpc.courses',[]);C.push({t,ok:false});$('#nouveau').value='';hpcEcrire('hpc.courses',C);peindre()});
+// retour depuis le site : on ne redemande pas l'écran d'accueil (la sonnerie se réactive au premier toucher)
+if(sessionStorage.getItem('hpc.ouvert')){$('#debut').remove();addEventListener('pointerdown',()=>{try{audio=audio||new AudioContext();audio.resume()}catch(x){}},{once:true})}
+peindre(true);
+</script>
+</body>
+</html>
